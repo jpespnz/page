@@ -88,7 +88,9 @@
 
     /* Datos */
     .stats { border-bottom: 1px solid var(--line); }
-    .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); }
+    .stats-title { text-align: center; padding-top: 2.2rem; font-size: .78rem; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color: var(--accent); }
+    .stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); }
+    .stat { padding-top: 1.4rem !important; }
     .stat { padding: 2.4rem 1rem; text-align: center; border-right: 1px solid var(--line); }
     .stat:last-child { border-right: 0; }
     .stat b { display: block; font-family: var(--display); font-size: clamp(2.4rem, 5vw, 3.4rem); font-weight: 400; color: #fff; line-height: 1; margin-bottom: .4rem; }
@@ -119,7 +121,7 @@
     .class .level b { color: var(--accent); }
 
     /* Pasos */
-    .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2rem; counter-reset: s; }
+    .steps { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2rem; counter-reset: s; text-align: left; max-width: 900px; margin: 0 auto 2.6rem; }
     .step { padding: 2rem 0 0; border-top: 2px solid var(--line); position: relative; }
     .step::before { counter-increment: s; content: '0' counter(s); font-family: var(--display); font-size: 3.2rem; color: var(--accent); line-height: 1; display: block; margin-bottom: 1rem; }
     .step h3 { font-size: 1.25rem; margin-bottom: .5rem; }
@@ -180,8 +182,8 @@
     .final { position: relative; text-align: center; overflow: hidden; }
     .final::before { content: ''; position: absolute; inset: 0; background: url('icaro.webp') center 20%/420px no-repeat; opacity: .12; }
     .final .wrap { position: relative; }
-    .final h2 { font-size: clamp(3rem, 9vw, 6.5rem); margin-bottom: 1.2rem; }
-    .final p { color: #d4d4d4; font-size: 1.15rem; max-width: 40ch; margin: 0 auto 2.2rem; }
+    .final h2 { font-size: clamp(3rem, 9vw, 6.5rem); margin-bottom: 2.6rem; }
+    .final .step p { color: var(--muted); font-size: 1rem; margin: 0; max-width: none; }
 
     /* Contacto */
     .contact-grid { display: grid; grid-template-columns: 1fr 1.4fr; gap: 2rem; align-items: stretch; }
@@ -226,9 +228,8 @@
       .hero-art { position: absolute; top: -40px; right: -70px; opacity: .45; pointer-events: none; }
       .hero-art img { width: 300px; }
       .hero { align-items: flex-end; padding-bottom: 110px; }
-      .stats-grid { grid-template-columns: repeat(2, 1fr); }
-      .stat:nth-child(2) { border-right: 0; }
-      .stat:nth-child(-n+2) { border-bottom: 1px solid var(--line); }
+      .stat { padding: 1.4rem .4rem 2rem; }
+      .stat span { font-size: .68rem; letter-spacing: .06em; display: block; line-height: 1.3; }
       .who-grid, .class-grid, .steps, .contact-grid { grid-template-columns: 1fr; }
       .float-cta { display: flex; }
       .chip { padding: .8rem 1.2rem; font-size: .9rem; min-height: 44px; }
@@ -301,11 +302,11 @@
 
     <!-- 2. Datos -->
     <section class="stats">
+      <p class="stats-title">Una comunidad que se apoya</p>
       <div class="wrap stats-grid">
-        <div class="stat"><b>4</b><span>Tipos de clase</span></div>
-        <div class="stat"><b>6</b><span>Días a la semana</span></div>
-        <div class="stat"><b>40</b><span>Clases semanales</span></div>
-        <div class="stat"><b>1ª</b><span>Clase gratis</span></div>
+        <div class="stat"><b>2</b><span>Años entrenando juntos</span></div>
+        <div class="stat"><b>18</b><span>Competidores</span></div>
+        <div class="stat"><b>40</b><span>Clases a la semana</span></div>
       </div>
     </section>
 
@@ -331,30 +332,14 @@
         <div class="head reveal">
           <p class="eyebrow">Clases</p>
           <h2 class="display">Cuatro formas de entrenar</h2>
-          <p>Combínalas según tus objetivos. Todas guiadas por un coach.</p>
+          <p>Todas guiadas por un coach y abiertas a todos los niveles. Combínalas según tus objetivos.</p>
         </div>
         <div class="class-grid">
-          <article class="class reveal"><span class="num">01</span><h3>CrossTraining</h3><p>Alta intensidad que combina fuerza, resistencia y técnica. La base de todo.</p><p class="level">Nivel: <b>Todos</b></p></article>
-          <article class="class reveal"><span class="num">02</span><h3>Weightlifting</h3><p>Levantamiento olímpico técnico y progresivo. Más fuerza, coordinación y potencia.</p><p class="level">Nivel: <b>Todos</b></p></article>
-          <article class="class reveal"><span class="num">03</span><h3>Cardio Party</h3><p>Volumen alto y ritmo sostenido para mejorar tu resistencia. Sudas, te ríes, repites.</p><p class="level">Nivel: <b>Todos</b></p></article>
-          <article class="class reveal"><span class="num">04</span><h3>Pump</h3><p>Entrenamiento de hipertrofia para ganar masa muscular. Series y repeticiones pensadas para que cada músculo trabaje hasta el final.</p><p class="level">Nivel: <b>Todos</b></p></article>
+          <article class="class reveal"><span class="num">01</span><h3>CrossTraining</h3><p>Alta intensidad que combina fuerza, resistencia y técnica. La base de todo.</p></article>
+          <article class="class reveal"><span class="num">02</span><h3>Weightlifting</h3><p>Levantamiento olímpico técnico y progresivo. Más fuerza, coordinación y potencia.</p></article>
+          <article class="class reveal"><span class="num">03</span><h3>Cardio Party</h3><p>Volumen alto y ritmo sostenido para mejorar tu resistencia. Sudas, te ríes, repites.</p></article>
+          <article class="class reveal"><span class="num">04</span><h3>Pump</h3><p>Entrenamiento de hipertrofia para ganar masa muscular. Series y repeticiones pensadas para que cada músculo trabaje hasta el final.</p></article>
         </div>
-      </div>
-    </section>
-
-    <!-- 5. Cómo empezar -->
-    <section class="block" id="empezar">
-      <div class="wrap">
-        <div class="head reveal">
-          <p class="eyebrow">Cómo empezar</p>
-          <h2 class="display">Tres pasos. Así de simple.</h2>
-        </div>
-        <div class="steps">
-          <div class="step reveal"><h3>Escríbenos por Instagram</h3><p>Cuéntanos qué horario te acomoda. Te respondemos rápido.</p></div>
-          <div class="step reveal"><h3>Ven a tu clase gratis</h3><p>Conoce el box, a los coaches y a la comunidad. Sin compromiso.</p></div>
-          <div class="step reveal"><h3>Elige tu plan</h3><p>Si te gustó, eliges el plan que mejor se adapte a ti y empiezas.</p></div>
-        </div>
-        <div class="steps-cta reveal"><a href="#" class="btn btn-accent js-ig"><svg><use href="#i-ig"/></svg>Quiero mi clase gratis</a></div>
       </div>
     </section>
 
@@ -364,7 +349,7 @@
         <div class="head reveal">
           <p class="eyebrow">Planes</p>
           <h2 class="display">Elige tu plan</h2>
-          <p>Elige cuántas clases quieres. Todos los planes incluyen las cuatro clases y tu primera clase de prueba es gratis.</p>
+          <p>Elige cuántas clases quieres. Todos los planes incluyen las cuatro clases.</p>
         </div>
         <div class="chips plan-toggle" id="planToggle">
           <button class="chip active" data-t="general">General</button>
@@ -409,7 +394,11 @@
     <section class="block final">
       <div class="wrap reveal">
         <h2 class="display">El despegue<br><span class="accent">es gratis</span></h2>
-        <p>Escríbenos, elige un horario y ven a probar. Nosotros nos encargamos del resto.</p>
+        <ol class="steps">
+          <li class="step"><h3>Escríbenos</h3><p>Por Instagram, con el horario que te acomoda.</p></li>
+          <li class="step"><h3>Ven a probar</h3><p>Tu primera clase es gratis y sin compromiso.</p></li>
+          <li class="step"><h3>Elige tu plan</h3><p>Si te gustó, eliges tu plan y empiezas.</p></li>
+        </ol>
         <a href="#" class="btn btn-accent js-ig"><svg><use href="#i-ig"/></svg>Agenda tu clase gratis</a>
       </div>
     </section>
