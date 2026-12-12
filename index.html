@@ -493,7 +493,8 @@
     // El primero de la lista es el que se ve primero.
     const REELS = [
       'https://www.instagram.com/reel/DKKCJJIO4aR/',
-      'https://www.instagram.com/reel/Df3MDIdhzW6/'
+      'https://www.instagram.com/reel/Df3MDIdhzW6/',
+      'https://www.instagram.com/p/DezaQSlEZh1/'
     ];
 
     // Horarios (0 = lunes ... 5 = sábado). Cada clase: [inicio, término, clase]
@@ -580,7 +581,7 @@
     const reels = document.getElementById('reels');
     reels.innerHTML = REELS.map(url => {
       const m = url.match(/instagram\.com\/(reel|p)\/([\w-]+)/);
-      return m ? `<div class="reel"><iframe src="https://www.instagram.com/${m[1]}/${m[2]}/embed" loading="lazy" title="Reel de Instagram de ICARUS BOX" allowtransparency="true"></iframe></div>` : '';
+      return m ? `<div class="reel"><iframe src="https://www.instagram.com/${m[1]}/${m[2]}/embed" loading="lazy" title="Publicación de Instagram de ICARUS BOX" allowtransparency="true"></iframe></div>` : '';
     }).join('');
     if (!reels.innerHTML.trim()) reels.remove();
 
