@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>ICARUS BOX | CrossTraining en Valparaíso</title>
   <meta name="description" content="Box de CrossTraining en Valparaíso. CrossTraining, Weightlifting, Cardio Party y Pump para todos los niveles. Agenda tu clase de prueba gratis.">
   <meta property="og:title" content="ICARUS BOX | CrossTraining en Valparaíso">
@@ -30,6 +30,14 @@
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+    html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+    body { -webkit-tap-highlight-color: transparent; overflow-x: hidden; }
+    body.menu-open { overflow: hidden; }
+    .menu-btn .ico-close { display: none; }
+    body.menu-open .menu-btn .ico-open { display: none; }
+    body.menu-open .menu-btn .ico-close { display: block; }
+    a, button { touch-action: manipulation; }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
     body { background: var(--bg); color: var(--text); font-family: var(--body); line-height: 1.6; -webkit-font-smoothing: antialiased; }
     img { max-width: 100%; display: block; }
     a { color: inherit; text-decoration: none; }
@@ -50,7 +58,7 @@
     /* Header */
     header { position: fixed; inset: 0 0 auto 0; z-index: 50; transition: background .3s, border-color .3s; border-bottom: 1px solid transparent; }
     header.scrolled { background: rgba(0,0,0,.85); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-color: var(--line); }
-    .nav { display: flex; align-items: center; justify-content: space-between; height: 72px; }
+    .nav { padding-top: env(safe-area-inset-top); display: flex; align-items: center; justify-content: space-between; height: 72px; }
     .brand { display: flex; align-items: center; gap: .7rem; }
     .brand img { width: 40px; height: 40px; }
     .brand span { font-family: var(--display); font-size: 1.5rem; letter-spacing: .04em; }
@@ -163,8 +171,9 @@
 
     /* Comunidad */
     .community { background: var(--bg-2); }
-    .ig-feed:empty { display: none; }
-    .ig-feed { border-radius: var(--radius); overflow: hidden; }
+    .reels { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 380px)); gap: 1.2rem; }
+    .reel { border-radius: var(--radius); overflow: hidden; background: #fff; }
+    .reel iframe { display: block; width: 100%; height: 640px; border: 0; }
     .community-cta { margin-top: 2.4rem; }
 
     /* CTA final */
@@ -185,12 +194,13 @@
     .map { border-radius: var(--radius); overflow: hidden; border: 1px solid var(--line); min-height: 340px; }
     .map iframe { width: 100%; height: 100%; min-height: 340px; border: 0; filter: grayscale(1) invert(.9) contrast(.9); }
 
-    footer { border-top: 1px solid var(--line); padding: 2rem 0 6rem; color: var(--muted); font-size: .85rem; }
+    footer { border-top: 1px solid var(--line); padding: 2rem 0 calc(6.5rem + env(safe-area-inset-bottom)); color: var(--muted); font-size: .85rem; }
     footer .wrap { display: flex; flex-wrap: wrap; gap: 1rem; justify-content: space-between; align-items: center; }
 
     /* Botón flotante y aviso */
-    .float-cta { display: none; position: fixed; left: 1rem; right: 1rem; bottom: 1rem; z-index: 40; box-shadow: 0 10px 30px rgba(0,0,0,.6); }
-    .toast { position: fixed; left: 50%; bottom: 5.5rem; transform: translate(-50%, 20px); background: #fff; color: #000; padding: .9rem 1.3rem; border-radius: 12px; font-weight: 600; font-size: .9rem; opacity: 0; pointer-events: none; transition: all .3s; z-index: 60; max-width: calc(100% - 2rem); text-align: center; }
+    .float-cta { display: none; position: fixed; left: 1rem; right: 1rem; bottom: calc(1rem + env(safe-area-inset-bottom)); z-index: 40; box-shadow: 0 10px 30px rgba(0,0,0,.6); transition: opacity .25s, transform .25s; }
+    .float-cta.hidden { opacity: 0; transform: translateY(20px); pointer-events: none; }
+    .toast { position: fixed; left: 50%; bottom: calc(5.5rem + env(safe-area-inset-bottom)); transform: translate(-50%, 20px); background: #fff; color: #000; padding: .9rem 1.3rem; border-radius: 12px; font-weight: 600; font-size: .9rem; opacity: 0; pointer-events: none; transition: all .3s; z-index: 60; max-width: calc(100% - 2rem); text-align: center; }
     .toast.show { opacity: 1; transform: translate(-50%, 0); }
 
     /* Animación al hacer scroll */
@@ -221,6 +231,19 @@
       .stat:nth-child(-n+2) { border-bottom: 1px solid var(--line); }
       .who-grid, .class-grid, .steps, .contact-grid { grid-template-columns: 1fr; }
       .float-cta { display: flex; }
+      .chip { padding: .8rem 1.2rem; font-size: .9rem; min-height: 44px; }
+      .chips { margin-inline: -1.25rem; padding-inline: 1.25rem; scroll-snap-type: x proximity; }
+      .chip { scroll-snap-align: start; }
+      .slots { grid-template-columns: 1fr; }
+      .slot { padding: .9rem 1.1rem; }
+      .reels { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; margin-inline: -1.25rem; padding: 0 1.25rem .5rem; gap: .8rem; scrollbar-width: none; }
+      .reels::-webkit-scrollbar { display: none; }
+      .reel { flex: 0 0 86%; scroll-snap-align: center; }
+      .reel iframe { height: 600px; }
+      .nav-links { max-height: calc(100svh - 72px); overflow-y: auto; }
+      .map, .map iframe { min-height: 280px; }
+      .contact-list .btn { width: 100%; }
+      .who, .class { padding: 1.6rem; }
     }
   </style>
 </head>
@@ -245,7 +268,8 @@
         <li><a href="#" class="btn btn-accent js-ig">Clase gratis</a></li>
       </ul>
       <button class="menu-btn" id="menuBtn" aria-label="Abrir menú" aria-expanded="false">
-        <svg viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"/></svg>
+        <svg class="ico-open" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"/></svg>
+        <svg class="ico-close" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M6 6l12 12M18 6L6 18"/></svg>
       </button>
     </nav>
   </header>
@@ -376,7 +400,7 @@
           <h2 class="display">Nadie vuela solo</h2>
           <p>En ICARUS entrenar es el primer paso para comenzar tu vuelo. Somos una comunidad que te acompaña en cada despegue, cada avance y cada desafío.</p>
         </div>
-        <div id="igFeed" class="ig-feed"></div>
+        <div id="reels" class="reels"></div>
         <div class="community-cta"><a href="https://www.instagram.com/cf.icarus/" target="_blank" rel="noopener" class="btn btn-ghost"><svg><use href="#i-ig"/></svg>Síguenos en @cf.icarus</a></div>
       </div>
     </section>
@@ -401,6 +425,7 @@
           <div class="contact-list">
             <a class="contact-item" href="https://maps.app.goo.gl/FjSpPLWRj8m2nKuq6" target="_blank" rel="noopener"><svg><use href="#i-pin"/></svg><div><small>Dirección</small><b>Yungay 2882, Valparaíso</b></div></a>
             <a class="contact-item" href="https://www.instagram.com/cf.icarus/" target="_blank" rel="noopener"><svg><use href="#i-ig"/></svg><div><small>Instagram</small><b>@cf.icarus</b></div></a>
+            <a class="btn btn-accent" href="https://www.google.com/maps/dir/?api=1&destination=Yungay+2882,+Valpara%C3%ADso,+Chile" target="_blank" rel="noopener"><svg><use href="#i-pin"/></svg>Cómo llegar</a>
             <a class="contact-item" href="mailto:contacto.icarusbox@gmail.com"><svg><use href="#i-mail"/></svg><div><small>Email</small><b>contacto.icarusbox@gmail.com</b></div></a>
           </div>
           <div class="map">
@@ -435,9 +460,12 @@
     };
     const MATRICULA = '$10.000';
 
-    // Feed de Instagram (Behold). Pega aquí el feed-id que entrega behold.so.
-    // Mientras esté vacío, la sección muestra solo el botón para seguir la cuenta.
-    const BEHOLD_FEED_ID = '';
+    // Reels de Instagram en la sección Comunidad. Pega el link completo del reel.
+    // El primero de la lista es el que se ve primero.
+    const REELS = [
+      'https://www.instagram.com/reel/DKKCJJIO4aR/',
+      'https://www.instagram.com/reel/Df3MDIdhzW6/'
+    ];
 
     // Horarios (0 = lunes ... 5 = sábado). Cada clase: [inicio, término, clase]
     const HORARIOS = [
@@ -474,37 +502,40 @@
         } catch (e2) { return false; }
       }
     }
-    document.querySelectorAll('.js-ig').forEach(el => {
-      el.href = 'https://ig.me/m/' + INSTAGRAM;
-      el.target = '_blank';
-      el.rel = 'noopener';
-      el.addEventListener('click', async e => {
+    const IG_URL = 'https://ig.me/m/' + INSTAGRAM;
+    const esCelular = window.matchMedia('(pointer: coarse)').matches;
+    function abrirIG(msg) {
+      return async e => {
         e.preventDefault();
-        const ok = await copiar(MENSAJE_IG);
-        showToast(ok ? 'Mensaje copiado. Pégalo en el chat de Instagram y envíalo.' : 'Abriendo Instagram...');
-        setTimeout(() => { window.open('https://ig.me/m/' + INSTAGRAM, '_blank', 'noopener'); }, ok ? 900 : 0);
         closeMenu();
-      });
+        if (!esCelular) {
+          // Computador: abrir la pestaña dentro del clic para que el navegador no la bloquee
+          window.open(IG_URL, '_blank', 'noopener');
+          const ok = await copiar(msg);
+          showToast(ok ? 'Mensaje copiado. Pégalo en el chat de Instagram y envíalo.' : 'Se abrió Instagram en otra pestaña.');
+          return;
+        }
+        // Celular: copiar, avisar y luego abrir Instagram (abre la app si está instalada)
+        const ok = await copiar(msg);
+        showToast(ok ? 'Mensaje copiado. Pégalo en el chat de Instagram y envíalo.' : 'Abriendo Instagram...');
+        setTimeout(() => { window.location.href = IG_URL; }, ok ? 1300 : 0);
+      };
+    }
+    document.querySelectorAll('.js-ig').forEach(el => {
+      el.href = IG_URL;
+      el.addEventListener('click', abrirIG(MENSAJE_IG));
     });
 
     // Planes
     const planGrid = document.getElementById('planGrid');
     const planNote = document.getElementById('planNote');
-    function abrirIG(msg) {
-      return async e => {
-        e.preventDefault();
-        const ok = await copiar(msg);
-        showToast(ok ? 'Mensaje copiado. Pégalo en el chat de Instagram y envíalo.' : 'Abriendo Instagram...');
-        setTimeout(() => { window.open('https://ig.me/m/' + INSTAGRAM, '_blank', 'noopener'); }, ok ? 900 : 0);
-      };
-    }
     function renderPlanes(tipo) {
       planGrid.className = 'plan-grid compact';
       planGrid.innerHTML = PLANES[tipo].map(([nombre, precio]) => `
         <article class="plan${nombre === 'Full' ? ' featured' : ''}">
           <h3>${nombre}</h3>
           <div class="price">${precio}</div>
-          <a href="#" class="btn ${nombre === 'Full' ? 'btn-accent' : 'btn-ghost'}" data-plan="${nombre}">Lo quiero</a>
+          <a href="https://ig.me/m/cf.icarus" class="btn ${nombre === 'Full' ? 'btn-accent' : 'btn-ghost'}" data-plan="${nombre}">Lo quiero</a>
         </article>`).join('');
       planGrid.querySelectorAll('[data-plan]').forEach(el => {
         const etiqueta = tipo === 'estudiantes' ? ` (estudiante)` : '';
@@ -516,13 +547,13 @@
     document.getElementById('planToggle').addEventListener('click', e => { const b = e.target.closest('.chip'); if (b) renderPlanes(b.dataset.t); });
     renderPlanes('general');
 
-    // Instagram: últimas publicaciones
-    if (BEHOLD_FEED_ID) {
-      document.getElementById('igFeed').innerHTML = `<behold-widget feed-id="${BEHOLD_FEED_ID}"></behold-widget>`;
-      const sc = document.createElement('script');
-      sc.type = 'module'; sc.src = 'https://w.behold.so/widget.js';
-      document.head.append(sc);
-    }
+    // Reels
+    const reels = document.getElementById('reels');
+    reels.innerHTML = REELS.map(url => {
+      const m = url.match(/instagram\.com\/(reel|p)\/([\w-]+)/);
+      return m ? `<div class="reel"><iframe src="https://www.instagram.com/${m[1]}/${m[2]}/embed" loading="lazy" title="Reel de Instagram de ICARUS BOX" allowtransparency="true"></iframe></div>` : '';
+    }).join('');
+    if (!reels.innerHTML.trim()) reels.remove();
 
     // Horarios
     const hoy = new Date().getDay(); // 0 = domingo
@@ -544,16 +575,35 @@
         ? filtrada.map(s => `<div class="slot"><time>${s[0]}<small>hasta ${s[1]}</small></time><span>${s[2]}</span></div>`).join('')
         : `<p class="sched-empty">No hay ${claseSel} el ${DIAS[diaSel].toLowerCase()}. Prueba otro día.</p>`;
     }
-    dayChips.addEventListener('click', e => { const b = e.target.closest('.chip'); if (b) { diaSel = +b.dataset.d; renderSlots(); } });
+    dayChips.addEventListener('click', e => { const b = e.target.closest('.chip'); if (b) { diaSel = +b.dataset.d; renderSlots(); b.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'smooth' }); } });
     classChips.addEventListener('click', e => { const b = e.target.closest('.chip'); if (b) { claseSel = b.dataset.c; renderSlots(); } });
     renderSlots();
+    const chipHoy = dayChips.querySelector('.chip.active');
+    if (chipHoy) dayChips.scrollLeft = chipHoy.offsetLeft - 20;
 
     // Menú en celular
     const menuBtn = document.getElementById('menuBtn');
     const navLinks = document.getElementById('navLinks');
-    function closeMenu() { navLinks.classList.remove('open'); menuBtn.setAttribute('aria-expanded', 'false'); }
-    menuBtn.addEventListener('click', () => { const o = navLinks.classList.toggle('open'); menuBtn.setAttribute('aria-expanded', o); });
+    function setMenu(abierto) {
+      navLinks.classList.toggle('open', abierto);
+      document.body.classList.toggle('menu-open', abierto);
+      menuBtn.setAttribute('aria-expanded', abierto);
+      menuBtn.setAttribute('aria-label', abierto ? 'Cerrar menú' : 'Abrir menú');
+    }
+    function closeMenu() { setMenu(false); }
+    menuBtn.addEventListener('click', () => setMenu(!navLinks.classList.contains('open')));
     navLinks.querySelectorAll('a:not(.js-ig)').forEach(a => a.addEventListener('click', closeMenu));
+    document.addEventListener('click', e => { if (navLinks.classList.contains('open') && !e.target.closest('#navLinks, #menuBtn')) closeMenu(); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeMenu(); });
+
+    // Botón flotante: se oculta mientras se ve la portada o el llamado final
+    const floatCta = document.querySelector('.float-cta');
+    const tapan = new Set();
+    const ioCta = new IntersectionObserver(entries => {
+      entries.forEach(en => en.isIntersecting ? tapan.add(en.target) : tapan.delete(en.target));
+      floatCta.classList.toggle('hidden', tapan.size > 0);
+    }, { threshold: .25 });
+    document.querySelectorAll('.hero-ctas, .final .btn').forEach(el => ioCta.observe(el));
 
     // Encabezado al hacer scroll
     const header = document.getElementById('top');
