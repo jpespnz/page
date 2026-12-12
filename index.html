@@ -76,7 +76,10 @@
     .hero h1 { font-size: clamp(3.4rem, 9vw, 7.5rem); margin-bottom: 1.4rem; }
     .hero p.lead { font-size: clamp(1.05rem, 2vw, 1.25rem); color: #d4d4d4; max-width: 34ch; margin-bottom: 2.2rem; }
     .hero-ctas { display: flex; flex-wrap: wrap; gap: 1rem; }
-    .hero-note { margin-top: 1.4rem; font-size: .85rem; color: var(--muted); }
+    .cta-hint { display: flex; align-items: center; gap: .45rem; margin-top: 1rem; font-size: .82rem; color: #d4d4d4; }
+    .cta-hint svg { width: 15px; height: 15px; color: var(--accent); flex-shrink: 0; }
+    .cta-hint.center { justify-content: center; text-align: left; }
+    .hero-note { margin-top: .5rem; font-size: .85rem; color: var(--muted); }
     .hero-art { position: relative; justify-self: center; }
     .hero-art img { width: min(460px, 100%); height: auto; mix-blend-mode: screen; -webkit-mask-image: radial-gradient(ellipse 70% 75% at 50% 45%, #000 55%, transparent 100%); mask-image: radial-gradient(ellipse 70% 75% at 50% 45%, #000 55%, transparent 100%); }
 
@@ -290,6 +293,7 @@
             <a href="#" class="btn btn-accent js-ig"><svg><use href="#i-ig"/></svg>Agenda tu clase gratis</a>
             <a href="#horarios" class="btn btn-ghost">Ver horarios</a>
           </div>
+          <p class="cta-hint"><svg><use href="#i-ig"/></svg>Se abre un chat de Instagram con tu mensaje listo para pegar y enviar.</p>
           <p class="hero-note">Sin experiencia previa. Solo trae ropa cómoda y agua.</p>
         </div>
         <div class="hero-art"><img src="icaro.webp" alt="Ilustración de Ícaro elevándose hacia el sol" width="460" height="574" fetchpriority="high"></div>
@@ -404,6 +408,7 @@
           <li class="step"><h3>Elige tu plan</h3><p>Si te gustó, eliges tu plan y empiezas.</p></li>
         </ol>
         <a href="#" class="btn btn-accent js-ig"><svg><use href="#i-ig"/></svg>Agenda tu clase gratis</a>
+        <p class="cta-hint center"><svg><use href="#i-ig"/></svg>Se abre un chat de Instagram con tu mensaje listo para pegar y enviar.</p>
       </div>
     </section>
 
@@ -534,7 +539,7 @@
         const etiqueta = tipo === 'estudiantes' ? ` (estudiante)` : '';
         el.addEventListener('click', abrirIG(`¡Hola! Vi su página web y me interesa el plan ${el.dataset.plan}${etiqueta} de ICARUS BOX.`));
       });
-      planNote.innerHTML = `Matrícula única: <b>${MATRICULA}</b>.`;
+      planNote.innerHTML = `Matrícula única: <b>${MATRICULA}</b>. Al tocar <b>Lo quiero</b> se abre un chat de Instagram con el plan elegido.`;
       document.querySelectorAll('#planToggle .chip').forEach(b => b.classList.toggle('active', b.dataset.t === tipo));
     }
     document.getElementById('planToggle').addEventListener('click', e => { const b = e.target.closest('.chip'); if (b) renderPlanes(b.dataset.t); });
